@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e841e3bb88980406b35a24bb85d6815",
+    "content-hash": "13595375c74026bbae548fe6b689d3ce",
     "packages": [
         {
             "name": "clue/stream-filter",
@@ -2485,16 +2485,16 @@
         },
         {
             "name": "transip/transip-api-php",
-            "version": "6.55.0",
+            "version": "6.56.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/transip/transip-api-php.git",
-                "reference": "7f0aea3caacf3818e5a127121bc1aec60c0b76ea"
+                "reference": "1a8634323f40bd19810d6f231958322638d0f46c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/transip/transip-api-php/zipball/7f0aea3caacf3818e5a127121bc1aec60c0b76ea",
-                "reference": "7f0aea3caacf3818e5a127121bc1aec60c0b76ea",
+                "url": "https://api.github.com/repos/transip/transip-api-php/zipball/1a8634323f40bd19810d6f231958322638d0f46c",
+                "reference": "1a8634323f40bd19810d6f231958322638d0f46c",
                 "shasum": ""
             },
             "require": {
@@ -2539,9 +2539,10 @@
             "description": "TransIP Rest API Library",
             "support": {
                 "issues": "https://github.com/transip/transip-api-php/issues",
-                "source": "https://github.com/transip/transip-api-php/tree/6.55.0"
+                "source": "https://github.com/transip/transip-api-php/tree/6.56.0"
             },
-            "time": "2026-11-02T15:18:47+00:00"
+            "time": "2026-11-13T11:04:10+00:00",
+            "published-time": "2026-11-13T11:09:06+00:00"
         }
     ],
     "packages-dev": [
