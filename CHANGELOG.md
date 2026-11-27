@@ -1,5 +1,10 @@
 CHANGELOG
 =========
+6.36.0
+-----
+* Add `domain:verification:getall`, `domain:verification:getselection` and `domain:verification:getbyid` commands
+* Requires `transip/transip-api-php` 6.56.0 or higher
+
 6.35.0
 -----
 * Added forwarding service commands: `forwardingservice:getall`, `forwardingservice:getbydomainname` and `forwardingservice:update`
