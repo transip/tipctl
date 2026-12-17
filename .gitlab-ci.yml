@@ -3,6 +3,9 @@ default:
   retry:
     max: 2
 
+variables:
+  IMAGE_URL_PHP85: 'docker.nl.team.blue/transip/php:8.5-cli-composer'
+
 stages:
   - lint
   - build
@@ -16,6 +19,10 @@ lint:php:
     - composer install
   script:
     - ./vendor/bin/parallel-lint --exclude vendor/ .
+
+lint:php:8.5:
+  extends: lint:php
+  image: '$IMAGE_URL_PHP85'
 
 lint:php-codestyle:
   stage: lint
@@ -62,6 +69,22 @@ build:phar:
     expire_in: 1 hour
     paths:
       - tipctl.phar
+
+.validate:phar:
+  stage: validate
+  needs:
+    - build:phar
+  script:
+    - php tipctl.phar --version
+    - php -d error_reporting=-1 -d display_errors=stderr -d log_errors=0 tipctl.phar list 2> php-errors.log
+    - test ! -s php-errors.log || (cat php-errors.log && exit 1)
+
+validate:phar:
+  extends: .validate:phar
+
+validate:phar:8.5:
+  extends: .validate:phar
+  image: '$IMAGE_URL_PHP85'
 
 validate:tag-message:
   stage: validate
