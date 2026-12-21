@@ -27,6 +27,7 @@ class Order extends AbstractCommand
             ->addArgument(Field::VPS_SSH_KEYS, InputArgument::OPTIONAL, Field::VPS_SSH_KEYS__DESC . Field::OPTIONAL, '')
             ->addArgument(Field::VPS_BASE64INSTALLTEXT, InputArgument::OPTIONAL, Field::VPS_BASE64INSTALLTEXT__DESC . Field::OPTIONAL, '')
             ->addArgument(Field::LICENSE_NAMES, InputArgument::OPTIONAL, Field::LICENSE_NAMES__DESC . Field::OPTIONAL, '')
+            ->addArgument(Field::VPS_HASHED_PASSWORD, InputArgument::OPTIONAL, Field::VPS_HASHED_PASSWORD__DESC . Field::OPTIONAL, '')
             ->addOption(Field::ACTION_WAIT, 'w', InputOption::VALUE_NONE, Field::ACTION_WAIT_DESC)
             ->setHelp('Order a Vps with this command. After the order process has been completed (payment will occur at a later stage should direct debit be used) the VPS will automatically be provisioned and deployed. Use Products:getAll to get a list of products');
     }
@@ -44,6 +45,7 @@ class Order extends AbstractCommand
         $sshKeys           = $input->getArgument(Field::VPS_SSH_KEYS);
         $base64InstallText = $input->getArgument(Field::VPS_BASE64INSTALLTEXT);
         $licenseNames      = $input->getArgument(Field::LICENSE_NAMES);
+        $hashedPassword    = $input->getArgument(Field::VPS_HASHED_PASSWORD);
         $waitForAction     = $input->getOption(Field::ACTION_WAIT);
 
         $addons  = (strlen($addons) > 1) ? explode(',', $addons) : [];
@@ -61,7 +63,8 @@ class Order extends AbstractCommand
             $installFlavour,
             $username,
             $sshKeys,
-            $licenseNames
+            $licenseNames,
+            $hashedPassword
         );
 
         $action = $this->getTransipApi()->actions()->parseActionFromResponse($response);
