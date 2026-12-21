@@ -14,7 +14,8 @@ class RemoveIpv6 extends AbstractCommand
     protected function configure(): void
     {
         $this->setName('vps:ipaddress:removeipv6')
-            ->setDescription('Remove an IPv6 address from a VPS')
+            ->setAliases(['vps:ipaddress:remove'])
+            ->setDescription('Remove an IPv4 or IPv6 address from a VPS')
             ->addArgument(Field::VPS_NAME, InputArgument::REQUIRED, Field::VPS_NAME__DESC)
             ->addArgument(Field::VPS_IPV6Address, InputArgument::REQUIRED, Field::VPS_IPV6Address__DESC);
     }

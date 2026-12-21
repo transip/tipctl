@@ -154,6 +154,18 @@ class Field
     public const VPS_SETTING_VALUE = 'Value';
     public const VPS_TARGET_PRODUCT_NAME = 'TargetProductName';
     public const VPS_TARGET_PRODUCT_NAME__DESC = 'Name of the product used by the cloned VPS';
+    public const VPS_HASHED_PASSWORD = 'HashedPassword';
+    public const VPS_HASHED_PASSWORD__DESC = 'Hashed password for the username when installing with cloudinit flavour';
+    public const VPS_ACRONIS_TENANT_ID = 'AcronisTenantId';
+    public const VPS_ACRONIS_TENANT_ID__DESC = 'Acronis tenant ID to use during OS installation';
+    public const VPS_BACKUP_DESTINATION_VPS_IDENTIFIER = 'DestinationVpsIdentifier';
+    public const VPS_BACKUP_DESTINATION_VPS_IDENTIFIER__DESC = 'Reverts the backup to this VPS (name or uuid)';
+    public const VPS_USAGE_TYPES = 'Types';
+    public const VPS_USAGE_TYPES__DESC = 'Usage types to retrieve (comma separated: cpu,disk,network)';
+    public const VPS_USAGE_STARTDATE = 'StartDate';
+    public const VPS_USAGE_STARTDATE__DESC = 'Start date in unix timestamp';
+    public const VPS_USAGE_ENDDATE = 'EndDate';
+    public const VPS_USAGE_ENDDATE__DESC = 'End date in unix timestamp';
 
     public const PRIVATENETWORK_NAME = 'PrivateNetworkName';
     public const PRIVATENETWORK_NAME__DESC = 'The private network name';

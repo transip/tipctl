@@ -21,12 +21,14 @@ class OrderMultiple extends AbstractCommand
             ->addArgument(Field::VPS_OS_NAME, InputArgument::REQUIRED, Field::VPS_OS_NAME__DESC)
             ->addArgument(Field::AVAILABILITY_ZONE, InputArgument::OPTIONAL, Field::AVAILABILITY_ZONE__DESC . Field::OPTIONAL, '')
             ->addArgument(Field::VPS_ADDONS, InputArgument::OPTIONAL, Field::VPS_ADDONS__DESC . Field::OPTIONAL, '')
-            ->addArgument(Field::VPS_INSTALL_FLAVOUR, InputArgument::OPTIONAL, Field::VPS_INSTALL_FLAVOUR__DESC)
+            ->addArgument(Field::VPS_INSTALL_FLAVOUR, InputArgument::OPTIONAL, Field::VPS_INSTALL_FLAVOUR__DESC . Field::OPTIONAL, '')
             ->addArgument(Field::VPS_USERNAME, InputArgument::OPTIONAL, Field::VPS_USERNAME__DESC . Field::OPTIONAL, '')
             ->addArgument(Field::VPS_HOSTNAME, InputArgument::OPTIONAL, Field::VPS_HOSTNAME__DESC . Field::OPTIONAL, '')
             ->addArgument(Field::VPS_DESCRIPTION, InputArgument::OPTIONAL, Field::VPS_DESCRIPTION__DESC . Field::OPTIONAL, '')
             ->addArgument(Field::VPS_SSH_KEYS, InputArgument::OPTIONAL, Field::VPS_SSH_KEYS__DESC . Field::OPTIONAL, '')
             ->addArgument(Field::VPS_BASE64INSTALLTEXT, InputArgument::OPTIONAL, Field::VPS_BASE64INSTALLTEXT__DESC . Field::OPTIONAL, '')
+            ->addArgument(Field::LICENSE_NAMES, InputArgument::OPTIONAL, Field::LICENSE_NAMES__DESC . Field::OPTIONAL, '')
+            ->addArgument(Field::VPS_HASHED_PASSWORD, InputArgument::OPTIONAL, Field::VPS_HASHED_PASSWORD__DESC . Field::OPTIONAL, '')
             ->addOption(Field::ACTION_WAIT, 'w', InputOption::VALUE_NONE, Field::ACTION_WAIT_DESC)
             ->setHelp('Order multiple VPSs with this command. After the order process has been completed (payment will occur at a later stage should direct debit be used) the VPS will automatically be provisioned and deployed. Use Products:getAll to get a list of products');
     }
@@ -44,26 +46,38 @@ class OrderMultiple extends AbstractCommand
         $username          = $input->getArgument(Field::VPS_USERNAME);
         $sshKeys           = $input->getArgument(Field::VPS_SSH_KEYS);
         $base64InstallText = $input->getArgument(Field::VPS_BASE64INSTALLTEXT);
+        $licenseNames      = $input->getArgument(Field::LICENSE_NAMES);
+        $hashedPassword    = $input->getArgument(Field::VPS_HASHED_PASSWORD);
         $waitForAction     = $input->getOption(Field::ACTION_WAIT);
 
-        $addons  = (strlen($addons) > 1) ? explode(',', $addons) : [];
-        $sshKeys = (strlen($sshKeys) > 1) ? explode(',', $sshKeys) : [];
+        $addons       = (strlen($addons) > 1) ? explode(',', $addons) : [];
+        $sshKeys      = (strlen($sshKeys) > 1) ? explode(',', $sshKeys) : [];
+        $licenseNames = (strlen($licenseNames) > 1) ? explode(',', $licenseNames) : [];
 
         $vpss = [];
 
         for ($i = 0; $i < $count; $i++) {
-            $vpss[] = [
-                "productName"       => $productName,
-                "operatingSystem"   => $operatingSystem,
-                "addons"            => $addons,
-                "hostname"          => $hostname,
-                "availabilityZone"  => $availabilityZone,
-                "description"       => $description,
-                "installFlavour"    => $installFlavour,
-                "username"          => $username,
-                "sshKeys"           => $sshKeys,
-                "base64InstallText" => $base64InstallText,
+            $vps = [
+                'productName'       => $productName,
+                'operatingSystem'   => $operatingSystem,
+                'addons'            => $addons,
+                'hostname'          => $hostname,
+                'availabilityZone'  => $availabilityZone,
+                'description'       => $description,
+                'installFlavour'    => $installFlavour,
+                'username'          => $username,
+                'sshKeys'           => $sshKeys,
+                'base64InstallText' => $base64InstallText,
             ];
+
+            if ($licenseNames !== []) {
+                $vps['licenses'] = $licenseNames;
+            }
+            if ($hashedPassword !== '') {
+                $vps['hashedPassword'] = $hashedPassword;
+            }
+
+            $vpss[] = $vps;
         }
 
         $response = $this->getTransipApi()->vps()->orderMultiple($vpss);

@@ -1,5 +1,17 @@
 CHANGELOG
 =========
+6.37.0
+-----
+* Fix `vps:clonevps` passing `addons` as a string instead of an array
+* Fix `vps:tcpmonitor:create` and `vps:tcpmonitor:update` boolean parsing for `enableEmail` and `enableSms`
+* Add `-w`/`--waitForAction` option to `vps:stop`, `vps:reset` and `vps:upgrade:upgrade`
+* Add optional pagination (`Page`, `ItemsPerPage`) to `vps:getall` and `vps:getbytagname`
+* Make `CancelTime` optional (default `end`) in `vps:cancel`
+* Add optional `HashedPassword` to `vps:order`, `vps:ordermultiple` and `vps:operatingsystem:install`, optional `LicenseNames` to `vps:ordermultiple`, optional `AcronisTenantId` to `vps:operatingsystem:install`, and optional `DestinationVpsIdentifier` to `vps:backup:revert`
+* Add `vps:usage:getbyvpsname` command supporting usage types and date ranges
+* Add `vps:ipaddress:remove` alias for `vps:ipaddress:removeipv6`
+* Requires `transip/transip-api-php` 6.57.0 or higher
+
 6.36.0
 -----
 * Add `domain:verification:getall`, `domain:verification:getselection` and `domain:verification:getbyid` commands

@@ -55,8 +55,8 @@ class Update extends AbstractCommand
 
         $tcpMonitorContact = new TCPMonitorContact();
         $tcpMonitorContact->setId($contactId);
-        $tcpMonitorContact->setEnableEmail($contactEnableEmail);
-        $tcpMonitorContact->setEnableSMS($contactEnableSMS);
+        $tcpMonitorContact->setEnableEmail(filter_var($contactEnableEmail, FILTER_VALIDATE_BOOLEAN));
+        $tcpMonitorContact->setEnableSMS(filter_var($contactEnableSMS, FILTER_VALIDATE_BOOLEAN));
         $tcpMonitor->setContacts([$tcpMonitorContact]);
 
         if ($ignoreTimeFrom !== null && $ignoreTimeTo !== null) {

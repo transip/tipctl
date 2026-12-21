@@ -32,6 +32,8 @@ class CloneVps extends AbstractCommand
         $addons = $input->getArgument(Field::VPS_ADDONS);
         $waitForAction = $input->getOption(Field::ACTION_WAIT);
 
+        $addons = (is_string($addons) && $addons !== '') ? explode(',', $addons) : [];
+
         $response = $this->getTransipApi()->vps()->cloneVps($vpsName, $availabilityZone, $targetProductName, $addons);
         $action = $this->getTransipApi()->actions()->parseActionFromResponse($response);
 
