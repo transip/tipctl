@@ -1,5 +1,10 @@
 CHANGELOG
 =========
+6.37.1
+-----
+* Update the `forwardingservice:update` help texts to use `frame` instead of `iframe` as forward method, following the API change (the API still accepts `iframe` as a deprecated alias)
+* Requires `transip/transip-api-php` 6.57.1 or higher
+
 6.37.0
 -----
 * Fix `vps:clonevps` passing `addons` as a string instead of an array
