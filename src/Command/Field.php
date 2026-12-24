@@ -385,11 +385,11 @@ class Field
     public const FORWARDING_SERVICE_FORWARD_TO = 'ForwardTo';
     public const FORWARDING_SERVICE_FORWARD_TO__DESC = 'The URL to forward HTTP requests to';
     public const FORWARDING_SERVICE_FORWARD_METHOD = 'ForwardMethod';
-    public const FORWARDING_SERVICE_FORWARD_METHOD__DESC = 'The method used to forward HTTP requests: `iframe`, `location` or `movedPermanently`';
+    public const FORWARDING_SERVICE_FORWARD_METHOD__DESC = 'The method used to forward HTTP requests: `frame`, `location` or `movedPermanently`';
     public const FORWARDING_SERVICE_FRAME_TITLE = 'frameTitle';
-    public const FORWARDING_SERVICE_FRAME_TITLE__DESC = 'The title of the page, only used when the forward method is `iframe`';
+    public const FORWARDING_SERVICE_FRAME_TITLE__DESC = 'The title of the page, only used when the forward method is `frame`';
     public const FORWARDING_SERVICE_FRAME_ICON = 'frameIcon';
-    public const FORWARDING_SERVICE_FRAME_ICON__DESC = 'The URL of the icon of the page, only used when the forward method is `iframe`';
+    public const FORWARDING_SERVICE_FRAME_ICON__DESC = 'The URL of the icon of the page, only used when the forward method is `frame`';
     public const FORWARDING_SERVICE_FORWARD_EVERYTHING = 'forwardEverything';
     public const FORWARDING_SERVICE_FORWARD_EVERYTHING__DESC = 'Forward request methods, headers and the request path (true|false)';
     public const FORWARDING_SERVICE_FORWARD_SUBDOMAINS = 'forwardSubdomains';
